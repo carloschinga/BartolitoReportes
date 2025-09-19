@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporteproductostiempo" pageWidth="184" pageHeight="113" orientation="Landscape" columnWidth="180" leftMargin="2" rightMargin="2" topMargin="2" bottomMargin="2" uuid="178b3722-2704-4d7a-8809-260a9a76c8be">
+	<property name="com.jaspersoft.studio.unit." value="cm"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter1.jrdax"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<queryString>
+		<![CDATA[select * from fa_productos]]>
+	</queryString>
+	<field name="codpro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codpro"/>
+		<property name="com.jaspersoft.studio.field.label" value="codpro"/>
+	</field>
+	<field name="despro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="despro"/>
+		<property name="com.jaspersoft.studio.field.label" value="despro"/>
+	</field>
+	<field name="codlab" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codlab"/>
+		<property name="com.jaspersoft.studio.field.label" value="codlab"/>
+	</field>
+	<field name="codgen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codgen"/>
+		<property name="com.jaspersoft.studio.field.label" value="codgen"/>
+	</field>
+	<field name="codfam" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codfam"/>
+		<property name="com.jaspersoft.studio.field.label" value="codfam"/>
+	</field>
+	<field name="prisal" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="prisal"/>
+		<property name="com.jaspersoft.studio.field.label" value="prisal"/>
+	</field>
+	<field name="codinf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codinf"/>
+		<property name="com.jaspersoft.studio.field.label" value="codinf"/>
+	</field>
+	<field name="codtip" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codtip"/>
+		<property name="com.jaspersoft.studio.field.label" value="codtip"/>
+	</field>
+	<field name="costod" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="costod"/>
+		<property name="com.jaspersoft.studio.field.label" value="costod"/>
+	</field>
+	<field name="cospro" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="cospro"/>
+		<property name="com.jaspersoft.studio.field.label" value="cospro"/>
+	</field>
+	<field name="datmov" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datmov"/>
+		<property name="com.jaspersoft.studio.field.label" value="datmov"/>
+	</field>
+	<field name="datpri" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datpri"/>
+		<property name="com.jaspersoft.studio.field.label" value="datpri"/>
+	</field>
+	<field name="datinc" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datinc"/>
+		<property name="com.jaspersoft.studio.field.label" value="datinc"/>
+	</field>
+	<field name="datven" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datven"/>
+		<property name="com.jaspersoft.studio.field.label" value="datven"/>
+	</field>
+	<field name="prosta" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prosta"/>
+		<property name="com.jaspersoft.studio.field.label" value="prosta"/>
+	</field>
+	<field name="dtopro" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="dtopro"/>
+		<property name="com.jaspersoft.studio.field.label" value="dtopro"/>
+	</field>
+	<field name="datind" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datind"/>
+		<property name="com.jaspersoft.studio.field.label" value="datind"/>
+	</field>
+	<field name="datfid" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="datfid"/>
+		<property name="com.jaspersoft.studio.field.label" value="datfid"/>
+	</field>
+	<field name="codbar" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codbar"/>
+		<property name="com.jaspersoft.studio.field.label" value="codbar"/>
+	</field>
+	<field name="costod_r" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="costod_r"/>
+		<property name="com.jaspersoft.studio.field.label" value="costod_r"/>
+	</field>
+	<field name="stkfra" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="stkfra"/>
+		<property name="com.jaspersoft.studio.field.label" value="stkfra"/>
+	</field>
+	<field name="igvpro" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="igvpro"/>
+		<property name="com.jaspersoft.studio.field.label" value="igvpro"/>
+	</field>
+	<field name="utipro" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="utipro"/>
+		<property name="com.jaspersoft.studio.field.label" value="utipro"/>
+	</field>
+	<field name="moncod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="moncod"/>
+		<property name="com.jaspersoft.studio.field.label" value="moncod"/>
+	</field>
+	<field name="coscom" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="coscom"/>
+		<property name="com.jaspersoft.studio.field.label" value="coscom"/>
+	</field>
+	<field name="codpro_a" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codpro_a"/>
+		<property name="com.jaspersoft.studio.field.label" value="codpro_a"/>
+	</field>
+	<field name="recmen" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="recmen"/>
+		<property name="com.jaspersoft.studio.field.label" value="recmen"/>
+	</field>
+	<field name="despro_l" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="despro_l"/>
+		<property name="com.jaspersoft.studio.field.label" value="despro_l"/>
+	</field>
+	<field name="utipro2" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="utipro2"/>
+		<property name="com.jaspersoft.studio.field.label" value="utipro2"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+	</field>
+	<field name="feccre" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="feccre"/>
+		<property name="com.jaspersoft.studio.field.label" value="feccre"/>
+	</field>
+	<field name="fecumv" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecumv"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecumv"/>
+	</field>
+	<field name="usecod" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="usecod"/>
+		<property name="com.jaspersoft.studio.field.label" value="usecod"/>
+	</field>
+	<field name="usenam" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="usenam"/>
+		<property name="com.jaspersoft.studio.field.label" value="usenam"/>
+	</field>
+	<field name="hostname" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="hostname"/>
+		<property name="com.jaspersoft.studio.field.label" value="hostname"/>
+	</field>
+	<field name="codpro_m" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codpro_m"/>
+		<property name="com.jaspersoft.studio.field.label" value="codpro_m"/>
+	</field>
+	<field name="coscom_d" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="coscom_d"/>
+		<property name="com.jaspersoft.studio.field.label" value="coscom_d"/>
+	</field>
+	<field name="cospro_d" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="cospro_d"/>
+		<property name="com.jaspersoft.studio.field.label" value="cospro_d"/>
+	</field>
+	<field name="igvpro_c" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="igvpro_c"/>
+		<property name="com.jaspersoft.studio.field.label" value="igvpro_c"/>
+	</field>
+	<field name="stacontr" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="stacontr"/>
+		<property name="com.jaspersoft.studio.field.label" value="stacontr"/>
+	</field>
+	<field name="staven" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="staven"/>
+		<property name="com.jaspersoft.studio.field.label" value="staven"/>
+	</field>
+	<field name="stacom" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="stacom"/>
+		<property name="com.jaspersoft.studio.field.label" value="stacom"/>
+	</field>
+	<field name="codpro_s" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codpro_s"/>
+		<property name="com.jaspersoft.studio.field.label" value="codpro_s"/>
+	</field>
+	<field name="cencos" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cencos"/>
+		<property name="com.jaspersoft.studio.field.label" value="cencos"/>
+	</field>
+	<field name="condcod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="condcod"/>
+		<property name="com.jaspersoft.studio.field.label" value="condcod"/>
+	</field>
+	<field name="codcue" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codcue"/>
+		<property name="com.jaspersoft.studio.field.label" value="codcue"/>
+	</field>
+	<field name="obspro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="obspro"/>
+		<property name="com.jaspersoft.studio.field.label" value="obspro"/>
+	</field>
+	<field name="compro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="compro"/>
+		<property name="com.jaspersoft.studio.field.label" value="compro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fa_productos"/>
+	</field>
+	<field name="tipccod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipccod"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipccod"/>
+	</field>
+	<field name="tippro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tippro"/>
+		<property name="com.jaspersoft.studio.field.label" value="tippro"/>
+	</field>
+	<field name="stains" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="stains"/>
+		<property name="com.jaspersoft.studio.field.label" value="stains"/>
+	</field>
+	<field name="tipccod_e" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipccod_e"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipccod_e"/>
+	</field>
+	<field name="tomas" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="tomas"/>
+		<property name="com.jaspersoft.studio.field.label" value="tomas"/>
+	</field>
+	<field name="grupro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="grupro"/>
+		<property name="com.jaspersoft.studio.field.label" value="grupro"/>
+	</field>
+	<field name="codund" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codund"/>
+		<property name="com.jaspersoft.studio.field.label" value="codund"/>
+	</field>
+	<field name="forpro" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="forpro"/>
+		<property name="com.jaspersoft.studio.field.label" value="forpro"/>
+	</field>
+	<field name="pespro" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="pespro"/>
+		<property name="com.jaspersoft.studio.field.label" value="pespro"/>
+	</field>
+	<field name="codcue_inv" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codcue_inv"/>
+		<property name="com.jaspersoft.studio.field.label" value="codcue_inv"/>
+	</field>
+	<field name="codvia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codvia"/>
+		<property name="com.jaspersoft.studio.field.label" value="codvia"/>
+	</field>
+	<field name="modfar" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="modfar"/>
+		<property name="com.jaspersoft.studio.field.label" value="modfar"/>
+	</field>
+	<field name="claspro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="claspro"/>
+		<property name="com.jaspersoft.studio.field.label" value="claspro"/>
+	</field>
+	<field name="staries" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="staries"/>
+		<property name="com.jaspersoft.studio.field.label" value="staries"/>
+	</field>
+	<field name="codclas1" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codclas1"/>
+		<property name="com.jaspersoft.studio.field.label" value="codclas1"/>
+	</field>
+	<field name="codclas2" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codclas2"/>
+		<property name="com.jaspersoft.studio.field.label" value="codclas2"/>
+	</field>
+	<field name="codpres" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codpres"/>
+		<property name="com.jaspersoft.studio.field.label" value="codpres"/>
+	</field>
+	<field name="imgprod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="imgprod"/>
+		<property name="com.jaspersoft.studio.field.label" value="imgprod"/>
+	</field>
+	<field name="codimgqull" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codimgqull"/>
+		<property name="com.jaspersoft.studio.field.label" value="codimgqull"/>
+	</field>
+	<field name="prdmpri" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="prdmpri"/>
+		<property name="com.jaspersoft.studio.field.label" value="prdmpri"/>
+	</field>
+	<field name="tcoslim" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tcoslim"/>
+		<property name="com.jaspersoft.studio.field.label" value="tcoslim"/>
+	</field>
+	<field name="stasgl" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="stasgl"/>
+		<property name="com.jaspersoft.studio.field.label" value="stasgl"/>
+	</field>
+	<field name="igvmod_c" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="igvmod_c"/>
+		<property name="com.jaspersoft.studio.field.label" value="igvmod_c"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="61" splitType="Stretch"/>
+	</columnHeader>
+	<detail>
+		<band splitType="Stretch"/>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jdbcDataAdapter class="net.sf.jasperreports.data.jdbc.JdbcDataAdapterImpl">
+  <name>New Data Adapter 1</name>
+  <classpath>C:\Users\USUARIO\Downloads\sqljdbc_12.2.0.0_enu\sqljdbc_12.2\enu\mssql-jdbc-12.2.0.jre8.jar</classpath>
+  <driver>net.sourceforge.jtds.jdbc.Driver</driver>
+  <username>desarrollo</username>
+  <password>De$@sb23</password>
+  <url>jdbc:jtds:sqlserver://localhost/LOLCLI9000_DEV</url>
+  <database></database>
+  <savePassword>true</savePassword>
+  <serverAddress></serverAddress>
+</jdbcDataAdapter>

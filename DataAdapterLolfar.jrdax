@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<jdbcDataAdapter class="net.sf.jasperreports.data.jdbc.JdbcDataAdapterImpl">
+  <name>Data Adapter Lol Far</name>
+  <classpath>C:\Users\USUARIO\.m2\repository\com\microsoft\sqlserver\mssql-jdbc\8.2.1.jre8\mssql-jdbc-8.2.1.jre8.jar</classpath>
+  <driver>com.microsoft.sqlserver.jdbc.SQLServerDriver</driver>
+  <username>carlosch</username>
+  <password>Carlitos24</password>
+  <url>jdbc:sqlserver://SRV-REDTEST;databaseName=LOLFAR_REDNORTE_PRUEBA</url>
+  <database></database>
+  <savePassword>true</savePassword>
+  <serverAddress></serverAddress>
+</jdbcDataAdapter>

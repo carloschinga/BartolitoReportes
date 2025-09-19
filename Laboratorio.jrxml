@@ -1,0 +1,468 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.5.final using JasperReports Library version 6.20.5-3efcf2e67f959db3888d79f73dde2dbd7acb4f8e  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Cherry" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="13acf49e-4913-4d1b-bccc-113817ad15d1">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter1.jrdax"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50" isBold="false"/>
+	<style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18" isBold="false"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14" isBold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+			<style mode="Opaque" backcolor="#F0EFEF"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="codigosecuencia" class="java.lang.Integer"/>
+	<parameter name="rutaimagen" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[select loc.invnum,loc.pacdoc,cusnam,SUBSTRING ( CONVERT(varchar,pac.pacfen,20), 1,10)   as pacfen,DATEDIFF(year,pac.pacfen,GETDATE()) as edad,
+'' as procedimiento, mednam, loc.feccre, loc.cuscod, pac.sexcod,
+lar.numitm,lar.exacod, numprm,codprm, desprm,lar.medcod,resexa_t,resexa_c,resexa_n, 
+COALESCE( resexa_t,
+	resexa_c
+
+,cast( CAST(ROUND(resexa_n, 2, 1) AS DECIMAL(20,2)) as varchar(150))) as resultado,
+tifprm,abruni,lar.estado,valref,
+isnull((select firma from web_intranet_para_la where secuInic<=loc.invnum and  loc.invnum<=secuFin ) ,
+	(select top 1 firma from web_intranet_para_la order by codiParaLa desc)
+) as imagen
+from la_ordenes_cabecera loc
+inner join la_ordenes_detalle lod on loc.invnum=lod.invnum and loc.invnum=   $P{codigosecuencia} 
+inner join pacientes pac on pac.pachis=loc.cuscod 
+inner join la_resultados  lar on loc.invnum=lar.invnum and lod.exacod=lar.exacod and not(codprm='000999' and resexa_t like '.')
+order by lod.exacod]]>
+	</queryString>
+	<field name="invnum" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="invnum"/>
+		<property name="com.jaspersoft.studio.field.label" value="invnum"/>
+	</field>
+	<field name="pacdoc" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="pacdoc"/>
+		<property name="com.jaspersoft.studio.field.label" value="pacdoc"/>
+	</field>
+	<field name="cusnam" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cusnam"/>
+		<property name="com.jaspersoft.studio.field.label" value="cusnam"/>
+	</field>
+	<field name="pacfen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="pacfen"/>
+		<property name="com.jaspersoft.studio.field.label" value="pacfen"/>
+	</field>
+	<field name="edad" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="edad"/>
+		<property name="com.jaspersoft.studio.field.label" value="edad"/>
+	</field>
+	<field name="procedimiento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="procedimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="procedimiento"/>
+	</field>
+	<field name="mednam" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mednam"/>
+		<property name="com.jaspersoft.studio.field.label" value="mednam"/>
+	</field>
+	<field name="feccre" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="feccre"/>
+		<property name="com.jaspersoft.studio.field.label" value="feccre"/>
+	</field>
+	<field name="cuscod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cuscod"/>
+		<property name="com.jaspersoft.studio.field.label" value="cuscod"/>
+	</field>
+	<field name="sexcod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="sexcod"/>
+		<property name="com.jaspersoft.studio.field.label" value="sexcod"/>
+	</field>
+	<field name="numitm" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numitm"/>
+		<property name="com.jaspersoft.studio.field.label" value="numitm"/>
+	</field>
+	<field name="exacod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="exacod"/>
+		<property name="com.jaspersoft.studio.field.label" value="exacod"/>
+	</field>
+	<field name="numprm" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numprm"/>
+		<property name="com.jaspersoft.studio.field.label" value="numprm"/>
+	</field>
+	<field name="codprm" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codprm"/>
+		<property name="com.jaspersoft.studio.field.label" value="codprm"/>
+	</field>
+	<field name="desprm" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="desprm"/>
+		<property name="com.jaspersoft.studio.field.label" value="desprm"/>
+	</field>
+	<field name="medcod" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="medcod"/>
+		<property name="com.jaspersoft.studio.field.label" value="medcod"/>
+	</field>
+	<field name="resexa_t" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="resexa_t"/>
+		<property name="com.jaspersoft.studio.field.label" value="resexa_t"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="la_resultados"/>
+	</field>
+	<field name="resexa_c" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="resexa_c"/>
+		<property name="com.jaspersoft.studio.field.label" value="resexa_c"/>
+	</field>
+	<field name="resexa_n" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="resexa_n"/>
+		<property name="com.jaspersoft.studio.field.label" value="resexa_n"/>
+	</field>
+	<field name="resultado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="resultado"/>
+		<property name="com.jaspersoft.studio.field.label" value="resultado"/>
+	</field>
+	<field name="tifprm" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tifprm"/>
+		<property name="com.jaspersoft.studio.field.label" value="tifprm"/>
+	</field>
+	<field name="abruni" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="abruni"/>
+		<property name="com.jaspersoft.studio.field.label" value="abruni"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+	</field>
+	<field name="valref" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="valref"/>
+		<property name="com.jaspersoft.studio.field.label" value="valref"/>
+	</field>
+	<field name="imagen" class="byte[]">
+		<property name="com.jaspersoft.studio.field.name" value="imagen"/>
+		<property name="com.jaspersoft.studio.field.label" value="imagen"/>
+	</field>
+	<background>
+		<band height="566" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<image>
+				<reportElement x="106" y="180" width="350" height="353" uuid="ae2993ca-db10-4643-86db-2730a0edeac5"/>
+				<imageExpression><![CDATA["C:/Users/USUARIO/Desktop/imagenes/Marca_de_Agua.png"]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="184" splitType="Stretch">
+			<image>
+				<reportElement x="0" y="0" width="210" height="50" uuid="14784b6f-7eae-4cb0-b63e-a16fb0976442"/>
+				<imageExpression><![CDATA["C:/Users/USUARIO/Desktop/imagenes/clinica.png"]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="25" y="92" width="80" height="12" forecolor="#002F62" uuid="43a671ce-bb39-423d-aeb5-28389d5540d4">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N° DE SOLICITUD:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="134" width="80" height="12" forecolor="#002F62" uuid="78ad950c-41ad-4aff-b077-136d70b24067">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DNI:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="148" width="80" height="12" forecolor="#002F62" uuid="541d05a0-fe52-498c-be76-1784cf172a1b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PACIENTE:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="106" width="80" height="12" forecolor="#002F62" uuid="fe1b1dea-4294-488d-8858-569c8b3b5cd2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[F. DE NACIMIENTO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="120" width="80" height="12" forecolor="#002F62" uuid="0fe01d00-d512-4d5c-9e26-5556c4f0d18c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[EDAD:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="25" y="162" width="80" height="12" forecolor="#002F62" uuid="99d4cfbb-feb2-4b88-8a91-5c80e90ca792">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[MÉDICO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="106" width="80" height="12" forecolor="#002F62" uuid="3e98a982-6d8a-41b8-b612-411b9bdfc291">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[HISTORIA CLINICA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="303" y="120" width="80" height="12" forecolor="#002F62" uuid="efb25d5c-1153-4eb2-bf0c-c16a63f14e27">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SEXO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="110" y="92" width="143" height="12" uuid="5ef7c171-17b1-4b4b-9b72-dbf3fe5abd52"/>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invnum}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="134" width="143" height="12" uuid="e0749b68-f947-4ad8-8bac-4f41fafb2983">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pacdoc}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="148" width="143" height="12" uuid="b066cd9d-264a-4a35-a0bd-eba820543693">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cusnam}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="162" width="143" height="12" uuid="d3414a43-51aa-45ce-b496-8e4160a93275">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{mednam}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="120" width="143" height="12" uuid="9802f4b4-d018-486a-91e2-9b732a3c4652">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{edad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="110" y="106" width="142" height="12" uuid="f9eb28ee-54ac-4cf3-ba97-45ac8e35f1ef">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pacfen}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="388" y="106" width="143" height="12" uuid="f3fa57cf-00b8-4c55-b4ad-1c6abcdbb1bf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cuscod}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="388" y="120" width="143" height="12" uuid="5bcf3193-2361-44ca-8052-17d251888c0b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{sexcod}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="1" y="80" width="553" height="1" forecolor="#002F62" uuid="bd907dcd-e69e-4e5d-b870-d6eb8bd328c0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="303" y="92" width="80" height="12" forecolor="#002F62" uuid="6b47182b-62df-484a-b5c1-2104b6ae763c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA REGISTRO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="388" y="92" width="143" height="12" uuid="418b1f2e-adbd-4da2-9c70-027ac8ffd975">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new SimpleDateFormat("dd/MM/yyyy").format(new Date()) + " " + new SimpleDateFormat("HH:mm:ss").format(new Date())]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="13" y="87" width="531" height="1" forecolor="#000000" uuid="4d74ea9b-ac2f-4586-bf45-cd0e0f3a1031"/>
+			</line>
+			<line>
+				<reportElement x="12" y="180" width="531" height="1" uuid="9c823c88-0e4b-467e-80f8-41dbe6e0cd08"/>
+			</line>
+			<line>
+				<reportElement x="12" y="87" width="1" height="93" uuid="7efddd39-0184-418e-bf34-1e9f43fe3a3d"/>
+			</line>
+			<line>
+				<reportElement x="543" y="88" width="1" height="93" uuid="f0931827-1db1-438c-a975-1cb15bd8f4e9"/>
+			</line>
+			<image>
+				<reportElement x="456" y="0" width="98" height="50" uuid="3a94a43f-7828-4ecf-a20b-161b9de26bdd"/>
+				<imageExpression><![CDATA["C:/Users/USUARIO/Desktop/Datos_CSB.svg"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band splitType="Stretch"/>
+	</pageHeader>
+	<columnHeader>
+		<band height="26" splitType="Stretch">
+			<staticText>
+				<reportElement x="29" y="6" width="175" height="14" uuid="437946f9-59cd-4750-a911-42ed26daa38a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="952d1d2b-30d1-4e0d-b5a7-f3a7d37a7153"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ANÁLISIS]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="2" width="550" height="1" uuid="26a22e54-996f-460d-9746-a61ab8ef22e0"/>
+			</line>
+			<line>
+				<reportElement x="1" y="23" width="550" height="1" uuid="96c6cd75-780c-430a-ad34-e4f69f4d75b8"/>
+			</line>
+			<staticText>
+				<reportElement x="210" y="6" width="94" height="14" uuid="29c21a91-3993-4594-a38c-c5d64e76b5b6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="952d1d2b-30d1-4e0d-b5a7-f3a7d37a7153"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RESULTADO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="308" y="6" width="94" height="14" uuid="40d00aa9-eee1-4b6b-a37c-c2c2be114af9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="952d1d2b-30d1-4e0d-b5a7-f3a7d37a7153"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[UNIDADES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="408" y="6" width="120" height="14" uuid="ab671f02-cf76-4984-a5b2-443672e904d5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="952d1d2b-30d1-4e0d-b5a7-f3a7d37a7153"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Calibri" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[RANGOS DE REFERENCIA]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="14" splitType="Stretch">
+			<frame>
+				<reportElement style="Row" mode="Opaque" x="0" y="0" width="555" height="14" uuid="b50221b5-8254-440b-8c6f-1f0b138c9259">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textField isBlankWhenNull="true">
+					<reportElement x="29" y="2" width="190" height="10" uuid="add6a78a-2dbf-4eda-a711-a2ffadfa0ade">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="952d1d2b-30d1-4e0d-b5a7-f3a7d37a7153"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement>
+						<font fontName="Calibri" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{desprm}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="230" y="2" width="80" height="10" uuid="a203cc03-6888-49f1-927c-fb34beac4ab1">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="4ecdb603-d295-4d62-99b7-6998d5962131"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Right">
+						<font fontName="Calibri" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{resultado}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="323" y="2" width="94" height="10" uuid="3fa9bc62-5c67-4b35-82c6-944abe19e021">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d3f01218-3528-4740-a07e-285ff107516b"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<textElement textAlignment="Center">
+						<font fontName="Calibri" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{abruni}]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement x="423" y="2" width="105" height="10" uuid="2b5ee3c8-045a-4025-940e-961e49c7bda8">
+						<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f5521237-f1fd-4cf2-b92c-633fc85c8204"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					</reportElement>
+					<textElement>
+						<font fontName="Calibri" size="8"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{valref}]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="25" splitType="Stretch">
+			<textField evaluationTime="Report">
+				<reportElement x="480" y="3" width="63" height="17" uuid="0536393e-f3aa-443d-9cc4-8445d4550e6e"/>
+				<textElement textAlignment="Right">
+					<font fontName="Calibri" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER} + " de " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="3" width="460" height="17" uuid="8440d388-57cc-4a67-8004-76ec7201edb6"/>
+				<textElement>
+					<font fontName="Calibri" size="5"/>
+				</textElement>
+				<text><![CDATA[Nota: Este es un examen auxiliar, los resultados deben ser complementados con la interpretación clínica del medico tratante.]]></text>
+			</staticText>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="116" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<image>
+				<reportElement x="281" y="11" width="180" height="97" uuid="d45b9392-68e0-4a84-8394-5b98f5122898"/>
+				<imageExpression><![CDATA[$P{rutaimagen}]]></imageExpression>
+			</image>
+			<line>
+				<reportElement x="1" y="2" width="550" height="1" uuid="ebe82658-8431-4962-818d-0b76e4863000"/>
+			</line>
+		</band>
+	</summary>
+</jasperReport>
